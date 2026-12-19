@@ -1,0 +1,325 @@
+
+===== extra_solution_only_rq1 =====
+version      benchmark             model config          metric  as_generated  solution_only
+0        humanevalplus  deepseek-v2-lite   T0.2              CC         0.268          0.262
+1        humanevalplus  deepseek-v2-lite   T0.2  HalsteadVolume         0.348          0.323
+2        humanevalplus  deepseek-v2-lite   T0.2              MI         0.518          0.409
+3        humanevalplus  deepseek-v2-lite   T0.2            SLOC         0.402          0.323
+4        humanevalplus  deepseek-v2-lite   T1.0              CC         0.506          0.488
+5        humanevalplus  deepseek-v2-lite   T1.0  HalsteadVolume         0.591          0.549
+6        humanevalplus  deepseek-v2-lite   T1.0              MI         0.811          0.683
+7        humanevalplus  deepseek-v2-lite   T1.0            SLOC         0.744          0.591
+8        humanevalplus              phi4   T0.2              CC         0.488          0.439
+9        humanevalplus              phi4   T0.2  HalsteadVolume         0.689          0.579
+10       humanevalplus              phi4   T0.2              MI         0.866          0.750
+11       humanevalplus              phi4   T0.2            SLOC         0.829          0.720
+12       humanevalplus              phi4   T1.0              CC         0.823          0.671
+13       humanevalplus              phi4   T1.0  HalsteadVolume         0.909          0.762
+14       humanevalplus              phi4   T1.0              MI         0.963          0.927
+15       humanevalplus              phi4   T1.0            SLOC         0.970          0.878
+16       humanevalplus         qwen25-7b   T0.2              CC         0.177          0.171
+17       humanevalplus         qwen25-7b   T0.2  HalsteadVolume         0.262          0.256
+18       humanevalplus         qwen25-7b   T0.2              MI         0.476          0.433
+19       humanevalplus         qwen25-7b   T0.2            SLOC         0.445          0.409
+20       humanevalplus         qwen25-7b   T1.0              CC         0.616          0.549
+21       humanevalplus         qwen25-7b   T1.0  HalsteadVolume         0.732          0.683
+22       humanevalplus         qwen25-7b   T1.0              MI         0.872          0.860
+23       humanevalplus         qwen25-7b   T1.0            SLOC         0.945          0.915
+24       humanevalplus         qwen3-30b   T0.2              CC         0.262          0.262
+25       humanevalplus         qwen3-30b   T0.2  HalsteadVolume         0.341          0.341
+26       humanevalplus         qwen3-30b   T0.2              MI         0.561          0.445
+27       humanevalplus         qwen3-30b   T0.2            SLOC         0.409          0.409
+28       humanevalplus         qwen3-30b   T1.0              CC         0.402          0.402
+29       humanevalplus         qwen3-30b   T1.0  HalsteadVolume         0.543          0.543
+30       humanevalplus         qwen3-30b   T1.0              MI         0.762          0.646
+31       humanevalplus         qwen3-30b   T1.0            SLOC         0.598          0.591
+32                 lcb  deepseek-v2-lite   T0.2              CC         0.848          0.848
+33                 lcb  deepseek-v2-lite   T0.2  HalsteadVolume         0.912          0.904
+34                 lcb  deepseek-v2-lite   T0.2              MI         0.960          0.936
+35                 lcb  deepseek-v2-lite   T0.2            SLOC         0.928          0.888
+36                 lcb  deepseek-v2-lite   T1.0              CC         0.936          0.936
+37                 lcb  deepseek-v2-lite   T1.0  HalsteadVolume         0.968          0.968
+38                 lcb  deepseek-v2-lite   T1.0              MI         0.992          0.984
+39                 lcb  deepseek-v2-lite   T1.0            SLOC         0.992          0.984
+40                 lcb              phi4   T0.2              CC         0.824          0.824
+41                 lcb              phi4   T0.2  HalsteadVolume         0.912          0.912
+42                 lcb              phi4   T0.2              MI         0.968          0.960
+43                 lcb              phi4   T0.2            SLOC         0.960          0.952
+44                 lcb              phi4   T1.0              CC         0.952          0.952
+45                 lcb              phi4   T1.0  HalsteadVolume         1.000          1.000
+46                 lcb              phi4   T1.0              MI         1.000          1.000
+47                 lcb              phi4   T1.0            SLOC         1.000          1.000
+48                 lcb         qwen25-7b   T0.2              CC         0.776          0.776
+49                 lcb         qwen25-7b   T0.2  HalsteadVolume         0.864          0.864
+50                 lcb         qwen25-7b   T0.2              MI         0.888          0.896
+51                 lcb         qwen25-7b   T0.2            SLOC         0.856          0.848
+52                 lcb         qwen25-7b   T1.0              CC         0.952          0.952
+53                 lcb         qwen25-7b   T1.0  HalsteadVolume         0.968          0.968
+54                 lcb         qwen25-7b   T1.0              MI         0.992          0.992
+55                 lcb         qwen25-7b   T1.0            SLOC         0.992          0.992
+56                 lcb         qwen3-30b   T0.2              CC         0.912          0.912
+57                 lcb         qwen3-30b   T0.2  HalsteadVolume         0.936          0.936
+58                 lcb         qwen3-30b   T0.2              MI         0.984          0.976
+59                 lcb         qwen3-30b   T0.2            SLOC         0.976          0.976
+60                 lcb         qwen3-30b   T1.0              CC         0.888          0.888
+61                 lcb         qwen3-30b   T1.0  HalsteadVolume         0.968          0.968
+62                 lcb         qwen3-30b   T1.0              MI         0.992          0.992
+63                 lcb         qwen3-30b   T1.0            SLOC         0.992          0.992
+64            mbppplus  deepseek-v2-lite   T0.2              CC         0.190          0.159
+65            mbppplus  deepseek-v2-lite   T0.2  HalsteadVolume         0.246          0.220
+66            mbppplus  deepseek-v2-lite   T0.2              MI         0.310          0.267
+67            mbppplus  deepseek-v2-lite   T0.2            SLOC         0.267          0.241
+68            mbppplus  deepseek-v2-lite   T1.0              CC         0.505          0.392
+69            mbppplus  deepseek-v2-lite   T1.0  HalsteadVolume         0.579          0.474
+70            mbppplus  deepseek-v2-lite   T1.0              MI         0.603          0.561
+71            mbppplus  deepseek-v2-lite   T1.0            SLOC         0.593          0.526
+72            mbppplus              phi4   T0.2              CC         0.481          0.341
+73            mbppplus              phi4   T0.2  HalsteadVolume         0.537          0.410
+74            mbppplus              phi4   T0.2              MI         0.738          0.582
+75            mbppplus              phi4   T0.2            SLOC         0.556          0.429
+76            mbppplus              phi4   T1.0              CC         0.923          0.640
+77            mbppplus              phi4   T1.0  HalsteadVolume         0.950          0.706
+78            mbppplus              phi4   T1.0              MI         0.989          0.873
+79            mbppplus              phi4   T1.0            SLOC         0.963          0.794
+80            mbppplus         qwen25-7b   T0.2              CC         0.323          0.307
+81            mbppplus         qwen25-7b   T0.2  HalsteadVolume         0.399          0.376
+82            mbppplus         qwen25-7b   T0.2              MI         0.370          0.447
+83            mbppplus         qwen25-7b   T0.2            SLOC         0.431          0.407
+84            mbppplus         qwen25-7b   T1.0              CC         0.751          0.690
+85            mbppplus         qwen25-7b   T1.0  HalsteadVolume         0.802          0.735
+86            mbppplus         qwen25-7b   T1.0              MI         0.603          0.868
+87            mbppplus         qwen25-7b   T1.0            SLOC         0.926          0.910
+88            mbppplus         qwen3-30b   T0.2              CC         0.561          0.357
+89            mbppplus         qwen3-30b   T0.2  HalsteadVolume         0.598          0.450
+90            mbppplus         qwen3-30b   T0.2              MI         0.688          0.561
+91            mbppplus         qwen3-30b   T0.2            SLOC         0.635          0.497
+92            mbppplus         qwen3-30b   T1.0              CC         0.733          0.497
+93            mbppplus         qwen3-30b   T1.0  HalsteadVolume         0.765          0.574
+94            mbppplus         qwen3-30b   T1.0              MI         0.833          0.720
+95            mbppplus         qwen3-30b   T1.0            SLOC         0.772          0.630
+
+===== extra_solution_only_rq2 =====
+             benchmark             model          metric rank_biserial               wilcoxon_p_bh              
+version                                                   as_generated solution_only  as_generated solution_only
+0        humanevalplus  deepseek-v2-lite              CC         0.844         0.869         0.000         0.000
+1        humanevalplus  deepseek-v2-lite  HalsteadVolume         0.771         0.724         0.000         0.000
+2        humanevalplus  deepseek-v2-lite              MI         0.806         0.857         0.000         0.000
+3        humanevalplus  deepseek-v2-lite            SLOC         0.843         0.803         0.000         0.000
+4        humanevalplus              phi4              CC         0.652         0.579         0.000         0.000
+5        humanevalplus              phi4  HalsteadVolume         0.478         0.476         0.000         0.000
+6        humanevalplus              phi4              MI         0.505         0.690         0.000         0.000
+7        humanevalplus              phi4            SLOC         0.678         0.506         0.000         0.000
+8        humanevalplus         qwen25-7b              CC         0.681         0.712         0.000         0.000
+9        humanevalplus         qwen25-7b  HalsteadVolume         0.756         0.808         0.000         0.000
+10       humanevalplus         qwen25-7b              MI         0.797         0.840         0.000         0.000
+11       humanevalplus         qwen25-7b            SLOC         0.805         0.838         0.000         0.000
+12       humanevalplus         qwen3-30b              CC         0.433         0.433         0.017         0.016
+13       humanevalplus         qwen3-30b  HalsteadVolume         0.462         0.462         0.007         0.007
+14       humanevalplus         qwen3-30b              MI         0.414         0.472         0.001         0.001
+15       humanevalplus         qwen3-30b            SLOC         0.505         0.502         0.001         0.002
+16                 lcb  deepseek-v2-lite              CC         0.546         0.546         0.000         0.000
+17                 lcb  deepseek-v2-lite  HalsteadVolume         0.538         0.517         0.000         0.000
+18                 lcb  deepseek-v2-lite              MI         0.631         0.589         0.000         0.000
+19                 lcb  deepseek-v2-lite            SLOC         0.630         0.605         0.000         0.000
+20                 lcb              phi4              CC         0.398         0.396         0.001         0.001
+21                 lcb              phi4  HalsteadVolume         0.293         0.282         0.006         0.008
+22                 lcb              phi4              MI         0.498         0.304         0.000         0.005
+23                 lcb              phi4            SLOC         0.328         0.333         0.002         0.002
+24                 lcb         qwen25-7b              CC         0.683         0.683         0.000         0.000
+25                 lcb         qwen25-7b  HalsteadVolume         0.560         0.566         0.000         0.000
+26                 lcb         qwen25-7b              MI         0.853         0.799         0.000         0.000
+27                 lcb         qwen25-7b            SLOC         0.780         0.778         0.000         0.000
+28                 lcb         qwen3-30b              CC         0.269         0.269         0.064         0.064
+29                 lcb         qwen3-30b  HalsteadVolume         0.191         0.191         0.067         0.067
+30                 lcb         qwen3-30b              MI         0.234         0.263         0.027         0.015
+31                 lcb         qwen3-30b            SLOC         0.316         0.339         0.005         0.004
+32            mbppplus  deepseek-v2-lite              CC         0.766         0.777         0.000         0.000
+33            mbppplus  deepseek-v2-lite  HalsteadVolume         0.698         0.706         0.000         0.000
+34            mbppplus  deepseek-v2-lite              MI         0.836         0.707         0.000         0.000
+35            mbppplus  deepseek-v2-lite            SLOC         0.729         0.744         0.000         0.000
+36            mbppplus              phi4              CC         0.813         0.703         0.000         0.000
+37            mbppplus              phi4  HalsteadVolume         0.705         0.624         0.000         0.000
+38            mbppplus              phi4              MI         0.721         0.723         0.000         0.000
+39            mbppplus              phi4            SLOC         0.772         0.755         0.000         0.000
+40            mbppplus         qwen25-7b              CC         0.753         0.761         0.000         0.000
+41            mbppplus         qwen25-7b  HalsteadVolume         0.776         0.747         0.000         0.000
+42            mbppplus         qwen25-7b              MI         0.821         0.824         0.000         0.000
+43            mbppplus         qwen25-7b            SLOC         0.821         0.827         0.000         0.000
+44            mbppplus         qwen3-30b              CC         0.370         0.282         0.000         0.006
+45            mbppplus         qwen3-30b  HalsteadVolume         0.275         0.291         0.000         0.004
+46            mbppplus         qwen3-30b              MI         0.426         0.428         0.000         0.000
+47            mbppplus         qwen3-30b            SLOC         0.293         0.281         0.000         0.002
+
+===== extra_solution_only_rq3 =====
+version      benchmark             model          metric   k  as_generated  solution_only
+0        humanevalplus  deepseek-v2-lite              CC   1         0.280          0.288
+1        humanevalplus  deepseek-v2-lite              CC   5         0.172          0.179
+2        humanevalplus  deepseek-v2-lite              CC  10         0.135          0.141
+3        humanevalplus  deepseek-v2-lite  HalsteadVolume   1         0.353          0.354
+4        humanevalplus  deepseek-v2-lite  HalsteadVolume   5         0.229          0.239
+5        humanevalplus  deepseek-v2-lite  HalsteadVolume  10         0.169          0.184
+6        humanevalplus  deepseek-v2-lite              MI   1         0.384          0.347
+7        humanevalplus  deepseek-v2-lite              MI   5         0.245          0.223
+8        humanevalplus  deepseek-v2-lite              MI  10         0.180          0.171
+9        humanevalplus  deepseek-v2-lite            SLOC   1         0.345          0.324
+10       humanevalplus  deepseek-v2-lite            SLOC   5         0.211          0.203
+11       humanevalplus  deepseek-v2-lite            SLOC  10         0.153          0.150
+12       humanevalplus              phi4              CC   1         0.365          0.378
+13       humanevalplus              phi4              CC   5         0.252          0.262
+14       humanevalplus              phi4              CC  10         0.198          0.205
+15       humanevalplus              phi4  HalsteadVolume   1         0.396          0.401
+16       humanevalplus              phi4  HalsteadVolume   5         0.285          0.291
+17       humanevalplus              phi4  HalsteadVolume  10         0.222          0.227
+18       humanevalplus              phi4              MI   1         0.426          0.400
+19       humanevalplus              phi4              MI   5         0.309          0.277
+20       humanevalplus              phi4              MI  10         0.243          0.209
+21       humanevalplus              phi4            SLOC   1         0.406          0.397
+22       humanevalplus              phi4            SLOC   5         0.285          0.299
+23       humanevalplus              phi4            SLOC  10         0.221          0.244
+24       humanevalplus         qwen25-7b              CC   1         0.269          0.265
+25       humanevalplus         qwen25-7b              CC   5         0.170          0.162
+26       humanevalplus         qwen25-7b              CC  10         0.126          0.121
+27       humanevalplus         qwen25-7b  HalsteadVolume   1         0.315          0.313
+28       humanevalplus         qwen25-7b  HalsteadVolume   5         0.198          0.194
+29       humanevalplus         qwen25-7b  HalsteadVolume  10         0.147          0.139
+30       humanevalplus         qwen25-7b              MI   1         0.353          0.349
+31       humanevalplus         qwen25-7b              MI   5         0.219          0.225
+32       humanevalplus         qwen25-7b              MI  10         0.156          0.165
+33       humanevalplus         qwen25-7b            SLOC   1         0.354          0.332
+34       humanevalplus         qwen25-7b            SLOC   5         0.218          0.213
+35       humanevalplus         qwen25-7b            SLOC  10         0.161          0.159
+36       humanevalplus         qwen3-30b              CC   1         0.404          0.404
+37       humanevalplus         qwen3-30b              CC   5         0.296          0.296
+38       humanevalplus         qwen3-30b              CC  10         0.236          0.236
+39       humanevalplus         qwen3-30b  HalsteadVolume   1         0.417          0.417
+40       humanevalplus         qwen3-30b  HalsteadVolume   5         0.314          0.313
+41       humanevalplus         qwen3-30b  HalsteadVolume  10         0.260          0.260
+42       humanevalplus         qwen3-30b              MI   1         0.416          0.404
+43       humanevalplus         qwen3-30b              MI   5         0.312          0.288
+44       humanevalplus         qwen3-30b              MI  10         0.242          0.227
+45       humanevalplus         qwen3-30b            SLOC   1         0.392          0.392
+46       humanevalplus         qwen3-30b            SLOC   5         0.260          0.258
+47       humanevalplus         qwen3-30b            SLOC  10         0.209          0.204
+48                 lcb  deepseek-v2-lite              CC   1         0.428          0.428
+49                 lcb  deepseek-v2-lite              CC   5         0.319          0.319
+50                 lcb  deepseek-v2-lite              CC  10         0.260          0.260
+51                 lcb  deepseek-v2-lite  HalsteadVolume   1         0.431          0.427
+52                 lcb  deepseek-v2-lite  HalsteadVolume   5         0.317          0.309
+53                 lcb  deepseek-v2-lite  HalsteadVolume  10         0.255          0.245
+54                 lcb  deepseek-v2-lite              MI   1         0.437          0.445
+55                 lcb  deepseek-v2-lite              MI   5         0.326          0.332
+56                 lcb  deepseek-v2-lite              MI  10         0.262          0.270
+57                 lcb  deepseek-v2-lite            SLOC   1         0.447          0.443
+58                 lcb  deepseek-v2-lite            SLOC   5         0.332          0.322
+59                 lcb  deepseek-v2-lite            SLOC  10         0.270          0.261
+60                 lcb              phi4              CC   1         0.418          0.418
+61                 lcb              phi4              CC   5         0.320          0.320
+62                 lcb              phi4              CC  10         0.264          0.264
+63                 lcb              phi4  HalsteadVolume   1         0.452          0.452
+64                 lcb              phi4  HalsteadVolume   5         0.346          0.347
+65                 lcb              phi4  HalsteadVolume  10         0.276          0.277
+66                 lcb              phi4              MI   1         0.441          0.440
+67                 lcb              phi4              MI   5         0.332          0.336
+68                 lcb              phi4              MI  10         0.268          0.270
+69                 lcb              phi4            SLOC   1         0.435          0.436
+70                 lcb              phi4            SLOC   5         0.327          0.331
+71                 lcb              phi4            SLOC  10         0.269          0.274
+72                 lcb         qwen25-7b              CC   1         0.356          0.356
+73                 lcb         qwen25-7b              CC   5         0.241          0.241
+74                 lcb         qwen25-7b              CC  10         0.187          0.187
+75                 lcb         qwen25-7b  HalsteadVolume   1         0.414          0.415
+76                 lcb         qwen25-7b  HalsteadVolume   5         0.296          0.298
+77                 lcb         qwen25-7b  HalsteadVolume  10         0.230          0.231
+78                 lcb         qwen25-7b              MI   1         0.401          0.419
+79                 lcb         qwen25-7b              MI   5         0.253          0.295
+80                 lcb         qwen25-7b              MI  10         0.185          0.226
+81                 lcb         qwen25-7b            SLOC   1         0.397          0.398
+82                 lcb         qwen25-7b            SLOC   5         0.263          0.269
+83                 lcb         qwen25-7b            SLOC  10         0.198          0.204
+84                 lcb         qwen3-30b              CC   1         0.448          0.448
+85                 lcb         qwen3-30b              CC   5         0.345          0.345
+86                 lcb         qwen3-30b              CC  10         0.281          0.281
+87                 lcb         qwen3-30b  HalsteadVolume   1         0.462          0.462
+88                 lcb         qwen3-30b  HalsteadVolume   5         0.375          0.375
+89                 lcb         qwen3-30b  HalsteadVolume  10         0.316          0.316
+90                 lcb         qwen3-30b              MI   1         0.465          0.463
+91                 lcb         qwen3-30b              MI   5         0.395          0.378
+92                 lcb         qwen3-30b              MI  10         0.340          0.318
+93                 lcb         qwen3-30b            SLOC   1         0.455          0.455
+94                 lcb         qwen3-30b            SLOC   5         0.377          0.377
+95                 lcb         qwen3-30b            SLOC  10         0.315          0.315
+96            mbppplus  deepseek-v2-lite              CC   1         0.281          0.270
+97            mbppplus  deepseek-v2-lite              CC   5         0.164          0.159
+98            mbppplus  deepseek-v2-lite              CC  10         0.121          0.116
+99            mbppplus  deepseek-v2-lite  HalsteadVolume   1         0.321          0.317
+100           mbppplus  deepseek-v2-lite  HalsteadVolume   5         0.194          0.191
+101           mbppplus  deepseek-v2-lite  HalsteadVolume  10         0.144          0.139
+102           mbppplus  deepseek-v2-lite              MI   1         0.356          0.343
+103           mbppplus  deepseek-v2-lite              MI   5         0.228          0.207
+104           mbppplus  deepseek-v2-lite              MI  10         0.170          0.146
+105           mbppplus  deepseek-v2-lite            SLOC   1         0.319          0.304
+106           mbppplus  deepseek-v2-lite            SLOC   5         0.183          0.178
+107           mbppplus  deepseek-v2-lite            SLOC  10         0.133          0.132
+108           mbppplus              phi4              CC   1         0.324          0.298
+109           mbppplus              phi4              CC   5         0.194          0.182
+110           mbppplus              phi4              CC  10         0.138          0.140
+111           mbppplus              phi4  HalsteadVolume   1         0.361          0.342
+112           mbppplus              phi4  HalsteadVolume   5         0.237          0.232
+113           mbppplus              phi4  HalsteadVolume  10         0.173          0.177
+114           mbppplus              phi4              MI   1         0.379          0.380
+115           mbppplus              phi4              MI   5         0.236          0.244
+116           mbppplus              phi4              MI  10         0.175          0.180
+117           mbppplus              phi4            SLOC   1         0.346          0.329
+118           mbppplus              phi4            SLOC   5         0.224          0.211
+119           mbppplus              phi4            SLOC  10         0.172          0.161
+120           mbppplus         qwen25-7b              CC   1         0.314          0.310
+121           mbppplus         qwen25-7b              CC   5         0.189          0.188
+122           mbppplus         qwen25-7b              CC  10         0.141          0.142
+123           mbppplus         qwen25-7b  HalsteadVolume   1         0.378          0.376
+124           mbppplus         qwen25-7b  HalsteadVolume   5         0.260          0.255
+125           mbppplus         qwen25-7b  HalsteadVolume  10         0.199          0.194
+126           mbppplus         qwen25-7b              MI   1         0.395          0.366
+127           mbppplus         qwen25-7b              MI   5         0.246          0.229
+128           mbppplus         qwen25-7b              MI  10         0.177          0.171
+129           mbppplus         qwen25-7b            SLOC   1         0.324          0.321
+130           mbppplus         qwen25-7b            SLOC   5         0.188          0.182
+131           mbppplus         qwen25-7b            SLOC  10         0.138          0.133
+132           mbppplus         qwen3-30b              CC   1         0.383          0.384
+133           mbppplus         qwen3-30b              CC   5         0.279          0.281
+134           mbppplus         qwen3-30b              CC  10         0.227          0.230
+135           mbppplus         qwen3-30b  HalsteadVolume   1         0.418          0.414
+136           mbppplus         qwen3-30b  HalsteadVolume   5         0.320          0.321
+137           mbppplus         qwen3-30b  HalsteadVolume  10         0.257          0.262
+138           mbppplus         qwen3-30b              MI   1         0.431          0.422
+139           mbppplus         qwen3-30b              MI   5         0.333          0.317
+140           mbppplus         qwen3-30b              MI  10         0.271          0.254
+141           mbppplus         qwen3-30b            SLOC   1         0.405          0.389
+142           mbppplus         qwen3-30b            SLOC   5         0.306          0.293
+143           mbppplus         qwen3-30b            SLOC  10         0.248          0.237
+
+===== extra_solution_only_changed =====
+        benchmark             model config  changed
+0   humanevalplus  deepseek-v2-lite   T0.2    0.330
+1   humanevalplus  deepseek-v2-lite   T1.0    0.354
+2   humanevalplus              phi4   T0.2    0.413
+3   humanevalplus              phi4   T1.0    0.434
+4   humanevalplus         qwen25-7b   T0.2    0.098
+5   humanevalplus         qwen25-7b   T1.0    0.151
+6   humanevalplus         qwen3-30b   T0.2    0.035
+7   humanevalplus         qwen3-30b   T1.0    0.037
+8             lcb  deepseek-v2-lite   T0.2    0.693
+9             lcb  deepseek-v2-lite   T1.0    0.665
+10            lcb              phi4   T0.2    0.157
+11            lcb              phi4   T1.0    0.194
+12            lcb         qwen25-7b   T0.2    0.029
+13            lcb         qwen25-7b   T1.0    0.059
+14            lcb         qwen3-30b   T0.2    0.044
+15            lcb         qwen3-30b   T1.0    0.044
+16       mbppplus  deepseek-v2-lite   T0.2    0.991
+17       mbppplus  deepseek-v2-lite   T1.0    0.985
+18       mbppplus              phi4   T0.2    1.000
+19       mbppplus              phi4   T1.0    0.995
+20       mbppplus         qwen25-7b   T0.2    0.989
+21       mbppplus         qwen25-7b   T1.0    0.974
+22       mbppplus         qwen3-30b   T0.2    0.528
+23       mbppplus         qwen3-30b   T1.0    0.526

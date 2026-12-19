@@ -1,0 +1,238 @@
+P0 source per model: {'qwen25-7b': 'prompt-study re-run (matched GPU)', 'qwen3-30b': 'prompt-study re-run (matched GPU)', 'deepseek-v2-lite': 'main study', 'phi4': 'main study'}
+P0 re-run vs main-study P0 (same key; identical four metric values):
+       model  pairs  identical_metrics                 gpu_main                         gpu_new
+0  qwen25-7b  35360           0.822681  NVIDIA GeForce RTX 3090  NVIDIA RTX 6000 Ada Generation
+1  qwen3-30b  35360           0.416403    NVIDIA A100-SXM4-80GB                NVIDIA RTX A6000
+
+A) valid / correct / truncated by variant (mean over models, benchmarks, temps)
+         valid  correct  truncated
+variant                           
+I1       0.995    0.577      0.015
+I2       0.994    0.581      0.019
+P0       0.994    0.587      0.019
+P1       0.994    0.591      0.018
+P2       0.982    0.574      0.018
+P3       0.993    0.548      0.020
+
+A2) GPUs per model x variant
+model             variant
+deepseek-v2-lite  I1         NVIDIA RTX 6000 Ada Generation
+                  I2         NVIDIA RTX 6000 Ada Generation
+                  P0         NVIDIA RTX 6000 Ada Generation
+                  P1         NVIDIA RTX 6000 Ada Generation
+                  P2         NVIDIA RTX 6000 Ada Generation
+                  P3         NVIDIA RTX 6000 Ada Generation
+phi4              I1         NVIDIA RTX 6000 Ada Generation
+                  I2         NVIDIA RTX 6000 Ada Generation
+                  P0         NVIDIA RTX 6000 Ada Generation
+                  P1         NVIDIA RTX 6000 Ada Generation
+                  P2         NVIDIA RTX 6000 Ada Generation
+                  P3         NVIDIA RTX 6000 Ada Generation
+qwen25-7b         I1         NVIDIA RTX 6000 Ada Generation
+                  I2         NVIDIA RTX 6000 Ada Generation
+                  P0         NVIDIA RTX 6000 Ada Generation
+                  P1         NVIDIA RTX 6000 Ada Generation
+                  P2         NVIDIA RTX 6000 Ada Generation
+                  P3         NVIDIA RTX 6000 Ada Generation
+qwen3-30b         I1                       NVIDIA RTX A6000
+                  I2                       NVIDIA RTX A6000
+                  P0                       NVIDIA RTX A6000
+                  P1                       NVIDIA RTX A6000
+                  P2                       NVIDIA RTX A6000
+                  P3                       NVIDIA RTX A6000
+
+B) share of tasks varying at all (valid; mean over models), metric x benchmark x temp by variant
+variant                               I1     I2     P0     P1     P2     P3
+metric         benchmark     temp                                          
+CC             humanevalplus T0.2  0.220  0.337  0.294  0.294  0.323  0.331
+                             T1.0  0.526  0.605  0.591  0.573  0.654  0.614
+               lcb           T0.2  0.795  0.858  0.849  0.865  0.864  0.876
+                             T1.0  0.928  0.944  0.945  0.949  0.949  0.950
+               mbppplus      T0.2  0.249  0.446  0.380  0.419  0.471  0.421
+                             T1.0  0.643  0.800  0.726  0.810  0.801  0.751
+HalsteadVolume humanevalplus T0.2  0.316  0.439  0.407  0.402  0.418  0.433
+                             T1.0  0.614  0.710  0.691  0.698  0.735  0.730
+               lcb           T0.2  0.866  0.908  0.897  0.915  0.915  0.923
+                             T1.0  0.960  0.975  0.971  0.972  0.970  0.974
+               mbppplus      T0.2  0.307  0.492  0.440  0.468  0.518  0.477
+                             T1.0  0.676  0.819  0.772  0.823  0.824  0.793
+MI             humanevalplus T0.2  0.451  0.582  0.595  0.584  0.619  0.611
+                             T1.0  0.764  0.848  0.850  0.829  0.858  0.854
+               lcb           T0.2  0.906  0.947  0.937  0.951  0.956  0.961
+                             T1.0  0.977  0.990  0.987  0.986  0.985  0.984
+               mbppplus      T0.2  0.287  0.599  0.524  0.488  0.586  0.571
+                             T1.0  0.577  0.813  0.757  0.758  0.776  0.806
+SLOC           humanevalplus T0.2  0.355  0.492  0.515  0.485  0.509  0.529
+                             T1.0  0.683  0.784  0.809  0.773  0.805  0.811
+               lcb           T0.2  0.869  0.929  0.920  0.936  0.936  0.945
+                             T1.0  0.971  0.986  0.985  0.988  0.985  0.986
+               mbppplus      T0.2  0.283  0.518  0.467  0.472  0.537  0.541
+                             T1.0  0.663  0.868  0.815  0.849  0.870  0.874
+
+C) T1.0 vs T0.2 under each prompt: rows BH-significant (Wilcoxon on IQR) / total; median rank-biserial
+variant
+I1     47/48  rb median 0.76 min 0.05
+I2     47/48  rb median 0.66 min 0.05
+P0    42/48  rb median 0.66 min -0.03
+P1     44/48  rb median 0.61 min 0.09
+P2     48/48  rb median 0.61 min 0.20
+P3     42/48  rb median 0.60 min 0.05
+
+D_decomp_paraphrase_valid: variance shares (median over model x temp), by metric x benchmark
+                              var_task  var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+metric         benchmark                                                                                 
+CC             humanevalplus     0.781       0.029         0.178               0.231                0.235
+               lcb               0.616       0.016         0.363               0.039                0.118
+               mbppplus          0.676       0.052         0.251               0.213                0.548
+HalsteadVolume humanevalplus     0.790       0.027         0.187               0.223                0.338
+               lcb               0.599       0.012         0.371               0.036                0.148
+               mbppplus          0.720       0.038         0.248               0.198                0.558
+MI             humanevalplus     0.770       0.045         0.132               0.300                0.518
+               lcb               0.603       0.049         0.288               0.143                0.279
+               mbppplus          0.696       0.084         0.228               0.408                0.481
+SLOC           humanevalplus     0.844       0.027         0.133               0.227                0.418
+               lcb               0.737       0.017         0.224               0.067                0.263
+               mbppplus          0.781       0.043         0.162               0.285                0.587
+ by temp:
+      var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+temp                                                                   
+T0.2       0.061         0.174               0.357                0.614
+T1.0       0.016         0.278               0.063                0.211
+
+D_decomp_intent_valid: variance shares (median over model x temp), by metric x benchmark
+                              var_task  var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+metric         benchmark                                                                                 
+CC             humanevalplus     0.783       0.063         0.154               0.372                0.402
+               lcb               0.629       0.016         0.358               0.048                0.152
+               mbppplus          0.607       0.210         0.175               1.705                0.713
+HalsteadVolume humanevalplus     0.769       0.070         0.178               0.477                0.509
+               lcb               0.609       0.010         0.357               0.029                0.173
+               mbppplus          0.728       0.121         0.152               0.936                0.701
+MI             humanevalplus     0.606       0.218         0.141               1.455                0.756
+               lcb               0.547       0.095         0.311               0.307                0.320
+               mbppplus          0.287       0.543         0.170               3.243                0.812
+SLOC           humanevalplus     0.750       0.142         0.127               1.261                0.780
+               lcb               0.725       0.022         0.207               0.101                0.379
+               mbppplus          0.656       0.210         0.117               1.903                0.825
+ by temp:
+      var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+temp                                                                   
+T0.2       0.134         0.128               1.387                0.657
+T1.0       0.072         0.263               0.329                0.515
+
+D_decomp_paraphrase_correct: variance shares (median over model x temp), by metric x benchmark
+                              var_task  var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+metric         benchmark                                                                                 
+CC             humanevalplus     0.873       0.033         0.076               0.331                0.222
+               lcb               0.834       0.019         0.143               0.138                0.306
+               mbppplus          0.767       0.058         0.149               0.447                0.516
+HalsteadVolume humanevalplus     0.862       0.032         0.099               0.304                0.282
+               lcb               0.800       0.028         0.138               0.133                0.202
+               mbppplus          0.803       0.043         0.146               0.227                0.549
+MI             humanevalplus     0.804       0.046         0.102               0.405                0.526
+               lcb               0.703       0.065         0.246               0.232                0.385
+               mbppplus          0.724       0.094         0.207               0.690                0.431
+SLOC           humanevalplus     0.894       0.023         0.083               0.320                0.424
+               lcb               0.863       0.032         0.108               0.228                0.514
+               mbppplus          0.815       0.043         0.118               0.519                0.528
+ by temp:
+      var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+temp                                                                   
+T0.2       0.060         0.078               1.024                0.548
+T1.0       0.023         0.190               0.144                0.225
+
+D_decomp_P123_valid: variance shares (median over model x temp), by metric x benchmark
+                              var_task  var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+metric         benchmark                                                                                 
+CC             humanevalplus     0.773       0.032         0.172               0.245                0.183
+               lcb               0.619       0.018         0.368               0.042                0.095
+               mbppplus          0.695       0.051         0.256               0.197                0.481
+HalsteadVolume humanevalplus     0.787       0.030         0.172               0.261                0.305
+               lcb               0.601       0.017         0.361               0.050                0.086
+               mbppplus          0.726       0.034         0.251               0.182                0.468
+MI             humanevalplus     0.757       0.054         0.132               0.311                0.451
+               lcb               0.604       0.043         0.283               0.146                0.203
+               mbppplus          0.690       0.072         0.246               0.508                0.368
+SLOC           humanevalplus     0.844       0.030         0.134               0.243                0.354
+               lcb               0.733       0.018         0.225               0.068                0.181
+               mbppplus          0.776       0.040         0.179               0.226                0.571
+ by temp:
+      var_prompt  var_sampling  prompt_to_sampling  share_tasks_kw_bh05
+temp                                                                   
+T0.2       0.066         0.170               0.378                0.504
+T1.0       0.019         0.281               0.068                0.141
+
+E) median shift vs P0: BH-significant / total, median rank-biserial, median share of tasks whose median changed
+variant
+I1    87/96  rb median -0.56  changed 0.71
+I2     43/96  rb median 0.12  changed 0.50
+P1    41/96  rb median -0.02  changed 0.40
+P2     42/96  rb median 0.08  changed 0.49
+P3     35/96  rb median 0.06  changed 0.49
+
+E2) intent: median relative change of task median vs P0, by metric x benchmark (median over model x temp)
+benchmark               humanevalplus    lcb  mbppplus
+variant metric                                        
+I1      CC                      0.000  0.000    -0.125
+        HalsteadVolume          0.000  0.000    -0.183
+        MI                      0.000 -0.007     0.000
+        SLOC                   -0.192 -0.090    -0.297
+I2      CC                      0.000  0.000     0.000
+        HalsteadVolume          0.000  0.000     0.000
+        MI                      0.000  0.001    -0.014
+        SLOC                    0.000  0.000     0.000
+
+E3) intent: rank-biserial by metric (median over model x bench x temp) and sign agreement
+                        rb_median    rb_min    rb_max    sig
+variant metric                                              
+I1      CC              -0.598989 -0.976432 -0.189150  24/24
+        HalsteadVolume  -0.480536 -0.862007 -0.117304  22/24
+        MI              -0.182563 -0.742433  0.712851  17/24
+        SLOC            -0.926694 -1.000000 -0.307563  24/24
+I2      CC               0.208590 -0.346218  0.861272  10/24
+        HalsteadVolume   0.109629 -0.136056  0.854165   7/24
+        MI              -0.134483 -0.896205  0.705788  13/24
+        SLOC             0.261699 -0.145902  0.817024  13/24
+
+E4) intent, hardware-matched models only (DeepSeek, Phi-4: P0 and intent on the same GPU type)
+                        rb_median  rel_change    sig
+variant metric                                      
+I1      CC                 -0.574       0.000  12/12
+        HalsteadVolume     -0.413       0.000  10/12
+        MI                 -0.100       0.000   9/12
+        SLOC               -0.934      -0.162  12/12
+I2      CC                  0.159       0.000   3/12
+        HalsteadVolume      0.145       0.000   5/12
+        MI                 -0.208       0.000   5/12
+        SLOC                0.262       0.000   7/12
+
+F) intent vs P0 variability: BH-sig / total and median rank-biserial (IQR), share varying P0 -> intent
+                          sig     rb   pv_a   pv_b
+variant metric                                    
+I1      CC               9/24 -0.162  0.631  0.560
+        HalsteadVolume  10/24 -0.189  0.696  0.623
+        MI              10/24  0.018  0.775  0.660
+        SLOC            11/24 -0.249  0.752  0.637
+I2      CC               4/24  0.080  0.631  0.665
+        HalsteadVolume   4/24  0.043  0.696  0.724
+        MI               4/24 -0.034  0.775  0.796
+        SLOC             1/24  0.049  0.752  0.763
+
+F2) pass rate by variant (mean over models x temps), per benchmark
+variant           P0     P1     P2     P3     I1     I2
+benchmark                                              
+humanevalplus  0.821  0.825  0.820  0.823  0.792  0.820
+lcb            0.230  0.236  0.238  0.239  0.227  0.231
+mbppplus       0.710  0.714  0.664  0.582  0.711  0.692
+
+G) intent relative change of mean (median over models x temps)
+benchmark               humanevalplus    lcb  mbppplus
+variant metric                                        
+I1      CC                     -0.083 -0.054    -0.233
+        HalsteadVolume         -0.135 -0.078    -0.263
+        MI                     -0.025 -0.034     0.021
+        SLOC                   -0.253 -0.117    -0.304
+I2      CC                      0.028  0.013     0.019
+        HalsteadVolume          0.006  0.000     0.022
+        MI                     -0.009  0.006    -0.037
+        SLOC                    0.017  0.012     0.052

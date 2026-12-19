@@ -1,0 +1,25 @@
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Characteristic & Statistic & HumanEval+ & MBPP+ & LiveCodeBench \\
+\midrule
+Tasks & count & 164 & 378 & 342 \\
+Language & & Python & Python & Python \\
+Dataset version & & EvalPlus 0.3.1 & EvalPlus 0.3.1 & release v6 \\
+Selection & & all tasks & all tasks & Sep.\ 2024--Apr.\ 2025 \\
+Correctness oracle & & EvalPlus & EvalPlus & LiveCodeBench runner \\
+Task format & function / stdin & 164 / 0 & 378 / 0 & 125 / 217 \\
+Prompt length (tokens) & mean (SD) & 237.2 (65.4) & 137.4 (24.9) & 609.9 (224.6) \\
+ & median [IQR] & 221 [191, 261] & 130 [120, 147] & 571 [447, 724] \\
+ & min--max & 141--494 & 108--260 & 247--1{,}732 \\
+Test cases per task & mean (SD) & 757.6 (357.8) & 108.5 (12.8) & 39.6 (8.5) \\
+ & median [IQR] & 981 [445, 1{,}005] & 108 [106, 112] & 42 [42, 43] \\
+ & min--max & 12--1{,}100 & 3--150 & 2--52 \\
+Test split & base / extended & 1{,}570 / 122{,}683 & 1{,}174 / 39{,}841 & -- \\
+ & public / private & -- & -- & 904 / 12{,}636 \\
+Difficulty & easy / medium / hard & -- & -- & 84 / 104 / 154 \\
+Platform & AtCoder / LeetCode & -- & -- & 217 / 125 \\
+Release period & & -- & -- & 2024-09-22 to 2025-04-06 \\
+Reference SLOC & median [IQR] & 6.0 [3.0, 8.0] & 2.5 [2.0, 4.0] & -- \\
+Reference CC & median [IQR] & 3.0 [1.0, 4.0] & 2.0 [1.0, 3.0] & -- \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,6 @@
+# Figure environment (Python 3.13, CPU only) - the versions the paper figures were drawn with
+matplotlib==3.10.0
+numpy==2.1.3
+pandas==2.2.3
+scipy==1.15.3
+Pygments==2.19.1

@@ -1,0 +1,13 @@
+
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+Variant & Type & Instruction wording around the unchanged task content (HumanEval+ shown; other benchmarks analogous) \\
+\midrule
+P0 & original (main study) & System: ``You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.'' User: \texttt{\#\#\# Question:} ``Complete the following Python function so that it satisfies its docstring.'' [stub] \texttt{\#\#\# Format:} ``Write the complete function (including the signature and any needed imports) and enclose your code within delimiters.'' \texttt{\#\#\# Answer:} \ldots \\
+P1 & paraphrase (lexical) & Same sections renamed (\texttt{Problem}, \texttt{Output format}, \texttt{Solution}); every sentence reworded, e.g., ``Implement the Python function below so that it does what its docstring describes.'' \\
+P2 & paraphrase (plain prose) & No section headers; instruction placed before the task: ``Please complete the Python function below so that it behaves exactly as its docstring describes. Reply with the complete function, including its signature and any imports it needs, in a \texttt{\textasciigrave\textasciigrave\textasciigrave{}python} code block.'' \\
+P3 & paraphrase (structured) & Labelled blocks and a requirement list after the task: ``Task: complete the function below so that it satisfies its docstring.'' [stub] ``Requirements: -- Return the complete function, including its signature and any required imports. -- Put the code in a fenced code block.'' \\
+I1 & intent: concise & P0 plus \texttt{\#\#\# Style:} ``Keep the solution as short and concise as possible while keeping it correct.'' \\
+I2 & intent: maintainable & P0 plus \texttt{\#\#\# Style:} ``Write clean, readable and maintainable code that follows good software-engineering practice (for example, clear names and a simple structure).'' \\
+\bottomrule
+\end{tabularx}

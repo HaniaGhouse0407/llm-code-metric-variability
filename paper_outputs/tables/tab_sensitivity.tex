@@ -1,0 +1,12 @@
+\begin{tabular}{p{6.2cm}lccc}
+\toprule
+Analysis variant & Scope & Tasks varying (\%) & RQ2 significant & RQ2 $r_{rb}$ range \\
+\midrule
+Primary: as generated, all valid programs & all & 71.5 & 48/48 & 0.19--0.84 \\
+Correct programs only & all & 62.2 & 44/48 & $-$0.01--0.91 \\
+As generated (function-style tasks) & HE+, MBPP+, LCB fn. & 71.7 & 46/48 & 0.19--0.85 \\
+Solution-only code (test/example code removed) & HE+, MBPP+, LCB fn. & 66.5 & 46/48 & 0.19--0.87 \\
+Qwen3, 4{,}096-token budget (primary) & LCB & 92.8 & -- & 0.19--0.30 \\
+Qwen3, truncated outputs re-run with longer budget & LCB & 92.8 & -- & 0.11--0.26 \\
+\bottomrule
+\end{tabular}

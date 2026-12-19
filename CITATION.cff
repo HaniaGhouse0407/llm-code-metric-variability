@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite it as below."
+title: "Software Metric Variability Across Repeated LLM Code Generations: A Controlled Experiment on Temperature and Prompt Variations (replication package)"
+authors:
+  - family-names: Ghouse
+    given-names: Hania
+  - given-names: Maseerah
+version: "1.0"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/HaniaGhouse0407/llm-code-metric-variability"
+keywords: [large language models, code generation, software metrics, repeatability, empirical software engineering]

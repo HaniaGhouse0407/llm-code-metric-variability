@@ -1,0 +1,14 @@
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
+# downloaded inputs (scripts/00_setup.sh, scripts/01_download.sh)
+pipeline/models/
+pipeline/LiveCodeBench/
+pipeline/data/livecodebench/
+pipeline/data/tasks_lcb.json
+# large study data (GitHub release assets, scripts/get_data.sh)
+pipeline/runs*/
+pipeline/eval*/
+pipeline/results/*.csv
+release_data/
