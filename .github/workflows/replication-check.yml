@@ -1,4 +1,4 @@
-name: Path A Replication Verification
+name: Final Replication Verification
 
 on:
   push:
@@ -15,8 +15,14 @@ jobs:
     timeout-minutes: 180
 
     steps:
-      - name: Clone repository
+      - name: Checkout final submission version
         uses: actions/checkout@v6
+        with:
+          ref: 46c14573cdadb180bc9a93f0869b1dd1c69e172f
+          persist-credentials: false
+
+      - name: Confirm tested commit
+        run: git rev-parse HEAD
 
       - name: Install Python
         uses: actions/setup-python@v5
@@ -25,16 +31,14 @@ jobs:
             3.12
             3.13
 
-      - name: Check available disk space
-        run: df -h
-
       - name: Install exact dependencies
         run: NO_GPU=1 bash scripts/00_setup.sh
 
-      - name: Download and verify research data
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Download and verify public research data
         run: bash scripts/get_data.sh
+
+      - name: Verify generation counts and duplicate keys
+        run: python3 scripts/verify_counts.py
 
       - name: Recompute statistical results
         run: bash scripts/04_analyze.sh
@@ -44,10 +48,17 @@ jobs:
           MPLBACKEND: Agg
         run: bash scripts/05_paper_outputs.sh
 
-      - name: Compare regenerated results
+      - name: Verify exact numerical agreement
         run: |
           git diff --stat -- pipeline/results/ paper_outputs/
-          git diff -- paper_outputs/tables/ pipeline/results/main/TABLES.md
+          git diff --exit-code HEAD -- pipeline/results/ paper_outputs/tables/
+
+      - name: Preserve regenerated outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-paper-outputs
+          path: paper_outputs/
+          if-no-files-found: error
 
       - name: Completion
-        run: echo "All documented Path A execution steps completed."
+        run: echo "Final submission verification passed."
