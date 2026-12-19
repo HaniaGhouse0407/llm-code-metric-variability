@@ -1,0 +1,53 @@
+name: Path A Replication Verification
+
+on:
+  push:
+    branches:
+      - replication-verification
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replicate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v6
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.12
+            3.13
+
+      - name: Check available disk space
+        run: df -h
+
+      - name: Install exact dependencies
+        run: NO_GPU=1 bash scripts/00_setup.sh
+
+      - name: Download and verify research data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/get_data.sh
+
+      - name: Recompute statistical results
+        run: bash scripts/04_analyze.sh
+
+      - name: Regenerate tables and figures
+        env:
+          MPLBACKEND: Agg
+        run: bash scripts/05_paper_outputs.sh
+
+      - name: Compare regenerated results
+        run: |
+          git diff --stat -- pipeline/results/ paper_outputs/
+          git diff -- paper_outputs/tables/ pipeline/results/main/TABLES.md
+
+      - name: Completion
+        run: echo "All documented Path A execution steps completed."
