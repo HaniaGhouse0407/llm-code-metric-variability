@@ -316,7 +316,7 @@ inputs that `evaluate.py table` merges into them.
 | Reproducibility (tab_repro, fig_repro) | `repro_compare.py` | `results/main/repro_*.csv` |
 | Sensitivity (tab_sensitivity) | `extras.py`, `solution_only.py`, `nested_cc_check.py`, `extra_code_check.py` | `results/main/extra_*.csv`, `*_SUMMARY.txt` |
 | Variance components, tool agreement | `main_analysis.py` | `results/main/varcomp_*.csv`, `tool_agreement.csv` |
-| Manual audit sample | `audit_sample.py` | `results/main/AUDIT_SAMPLE.md` |
+| Manual audit of 36 programs (sample + findings) | `audit_sample.py`; findings in [`docs/MANUAL_AUDIT.md`](docs/MANUAL_AUDIT.md) | `results/main/AUDIT_SAMPLE.md` |
 | Prompt study (fig_prompt_wording, fig_prompt_intent) | `prompt_analysis.py` → `make_prompt_figures.py` | `results/prompt/` |
 | Method overview and motivating example (fig_method, fig_example) | `make_method_fig.py`, `make_example_figure.py` | – |
 
