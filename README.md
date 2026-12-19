@@ -1,7 +1,9 @@
 # Software Metric Variability Across Repeated LLM Code Generations
 
 Replication package for the study **"Software Metric Variability Across Repeated LLM Code Generations: A Controlled
-Experiment on Temperature and Prompt Variations"** (Hania Ghouse and Maseerah, SWE 539, KFUPM).
+Experiment on Temperature and Prompt Variations"** (SWE 539, KFUPM).
+
+**Authors:** Hania Ghouse ([@HaniaGhouse0407](https://github.com/HaniaGhouse0407)) and Maseerah ([@Maseerah03](https://github.com/Maseerah03))
 
 The package contains everything needed to repeat every run in the study: the code, the exact prompts, seeds and model
 versions, the pinned software, all 948,880 generated programs with their metric values and correctness results, and the
