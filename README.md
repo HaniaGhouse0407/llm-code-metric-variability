@@ -184,6 +184,13 @@ bash scripts/04_analyze.sh          # recomputes all statistics into pipeline/re
 bash scripts/05_paper_outputs.sh    # recreates all tables and figures into paper_outputs/
 ```
 
+To verify the downloaded package and study data before analysis:
+
+```bash
+(cd release_data && sha256sum -c SHA256SUMS.txt)
+python3 scripts/verify_counts.py
+```
+
 If `python3.12` or `python3.13` is not available by name on your system, make the matching Python 3.12 and
 Python 3.13 executables available as `python3.12` and `python3.13` (for example, through a virtual-environment or
 Conda `bin` directory) before running `scripts/00_setup.sh`.
