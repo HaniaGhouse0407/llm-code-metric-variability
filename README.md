@@ -184,6 +184,10 @@ bash scripts/04_analyze.sh          # recomputes all statistics into pipeline/re
 bash scripts/05_paper_outputs.sh    # recreates all tables and figures into paper_outputs/
 ```
 
+If `python3.12` or `python3.13` is not available by name on your system, make the matching Python 3.12 and
+Python 3.13 executables available as `python3.12` and `python3.13` (for example, through a virtual-environment or
+Conda `bin` directory) before running `scripts/00_setup.sh`.
+
 Then compare with the committed versions, e.g. `git diff --stat`. Two descriptive steps need the downloads of
 `01_download.sh` (the Qwen2.5 tokenizer and the LiveCodeBench files); without them `04_analyze.sh` skips these two steps
 and keeps their outputs, which are already included in `pipeline/results/descriptives/`.
