@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv-eval/bin/python
 A=pipeline/analysis
-$PY $A/main_analysis.py          # RQ1-RQ3, data quality, variance components, tool agreement -> results/main/
+$PY $A/main_analysis.py qwen25-7b qwen3-30b deepseek-v2-lite phi4          # RQ1-RQ3, data quality, variance components, tool agreement -> results/main/
 $PY $A/repro_compare.py          # cross-run reproducibility
 $PY $A/extras.py                 # filter counts, leave-one-out, pairwise view, truncation sensitivity, docstring/MI
 $PY $A/solution_only.py          # solution-only (non-solution code removed) sensitivity
